@@ -1,0 +1,291 @@
+---
+/* ==========================================================================
+   PLANTILLA BASE DE DOCUMENTO (SRC/LAYOUTS/BASELAYOUT.ASTRO)
+   --------------------------------------------------------------------------
+   Carga el par tipográfico auto-hospedado de Stitch (`Plus Jakarta Sans` +
+   `Nunito Sans`), metadatos SEO únicos por ruta, JSON-LD `LocalBusiness` y
+   estructura global Header + Main + Footer.
+   ========================================================================== */
+
+import { statSync } from "node:fs";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import arimaVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Arima/Arima-VariableFont_wght.ttf?url";
+import nunitoVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-VariableFont_wght.ttf?url";
+import cabinVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-VariableFont_wdth,wght.ttf?url";
+import "../index.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { BUSINESS_CONFIG } from "../config/business";
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  noindex?: boolean;
+  incluirJsonLdLocal?: boolean;
+}
+
+const {
+  titulo = `${BUSINESS_CONFIG.identidad.nombre} | ${BUSINESS_CONFIG.identidad.subtitulo}`,
+  descripcion = "Mailo's Peluquería y Estética Canina en Hualpén. Bienestar físico y emocional para tu mascota. Agenda tu hora por WhatsApp.",
+  noindex = false,
+  incluirJsonLdLocal = false,
+} = Astro.props;
+
+const nombreSitio = `${BUSINESS_CONFIG.identidad.nombre} — ${BUSINESS_CONFIG.identidad.subtitulo}`;
+const sitioBase =
+  Astro.site ?? new URL("https://peluqueria-mailos.provoste-tech.workers.dev");
+const urlRaiz = new URL("/", sitioBase).href;
+
+const RUTA_IMAGEN_OG = "/og-mailos.jpg?v=2";
+const imagenOgUrl = Astro.site
+  ? new URL(RUTA_IMAGEN_OG, Astro.site).href
+  : RUTA_IMAGEN_OG;
+const urlCanonica =
+  !noindex && Astro.site
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : undefined;
+
+const tokenCloudflareAnalytics = (
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ||
+  BUSINESS_CONFIG.analitica?.cloudflareBeaconToken ||
+  ""
+).trim();
+
+const [logoJsonLd, fotoNegocioJsonLd] = incluirJsonLdLocal
+  ? await Promise.all([
+      getImage({
+        src: BUSINESS_CONFIG.identidad.logoImagen,
+        width: 512,
+        format: "webp",
+        quality: 82,
+      }),
+      getImage({
+        src: BUSINESS_CONFIG.seoLocal.imagenDestacada,
+        width: 960,
+        format: "webp",
+        quality: 82,
+      }),
+    ])
+  : [undefined, undefined];
+
+let fuenteFondoPagina: ImageMetadata = BUSINESS_CONFIG.identidad.fondoPaginaImagen;
+if (import.meta.env.DEV) {
+  const rutaFondo = (
+    fuenteFondoPagina as ImageMetadata & { fsPath?: string }
+  ).fsPath;
+  let versionFondo = "dev";
+  if (rutaFondo) {
+    try {
+      versionFondo = String(Math.trunc(statSync(rutaFondo).mtimeMs));
+    } catch {
+      versionFondo = String(Date.now());
+    }
+  }
+  const sep = fuenteFondoPagina.src.includes("?") ? "&" : "?";
+  fuenteFondoPagina = {
+    ...fuenteFondoPagina,
+    src: `${fuenteFondoPagina.src}${sep}v=${versionFondo}`,
+  };
+}
+
+const [
+  fondoAvif1x,
+  fondoAvif2x,
+  fondoWebp1x,
+  fondoWebp2x,
+  fondoJpg1x,
+  fondoJpg2x,
+] = await Promise.all([
+  getImage({ src: fuenteFondoPagina, width: 720, format: "avif", quality: 82 }),
+  getImage({ src: fuenteFondoPagina, width: 1080, format: "avif", quality: 82 }),
+  getImage({ src: fuenteFondoPagina, width: 720, format: "webp", quality: 88 }),
+  getImage({ src: fuenteFondoPagina, width: 1080, format: "webp", quality: 88 }),
+  getImage({ src: fuenteFondoPagina, width: 720, format: "jpg", quality: 90 }),
+  getImage({ src: fuenteFondoPagina, width: 1080, format: "jpg", quality: 90 }),
+]);
+
+const cssFondoPagina = `.page-backdrop{background-image:url("${fondoJpg2x.src}");background-image:image-set(url("${fondoAvif1x.src}") type("image/avif") 1x,url("${fondoAvif2x.src}") type("image/avif") 2x,url("${fondoWebp1x.src}") type("image/webp") 1x,url("${fondoWebp2x.src}") type("image/webp") 2x,url("${fondoJpg1x.src}") type("image/jpeg") 1x,url("${fondoJpg2x.src}") type("image/jpeg") 2x);}`;
+
+const imagenesNegocioJsonLd = [
+  fotoNegocioJsonLd ? new URL(fotoNegocioJsonLd.src, sitioBase).href : undefined,
+  new URL("/og-mailos.jpg", sitioBase).href,
+].filter((img): img is string => Boolean(img));
+
+const jsonLdNegocioLocal = incluirJsonLdLocal
+  ? JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": `${urlRaiz}#negocio`,
+      name: nombreSitio,
+      description: BUSINESS_CONFIG.seoLocal.descripcionNegocio,
+      url: urlRaiz,
+      image: imagenesNegocioJsonLd,
+      logo: logoJsonLd ? new URL(logoJsonLd.src, sitioBase).href : undefined,
+      telephone: `+${BUSINESS_CONFIG.contacto.telefonoWhatsApp.replace(/\D/g, "")}`,
+      priceRange: BUSINESS_CONFIG.seoLocal.rangoPrecios,
+      currenciesAccepted: BUSINESS_CONFIG.seoLocal.moneda,
+      hasMap: BUSINESS_CONFIG.ubicacion.googleMapsUrl,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: BUSINESS_CONFIG.ubicacion.direccion,
+        addressLocality: BUSINESS_CONFIG.ubicacion.localidad,
+        addressRegion: BUSINESS_CONFIG.ubicacion.region,
+        postalCode: BUSINESS_CONFIG.ubicacion.codigoPostal,
+        addressCountry: BUSINESS_CONFIG.ubicacion.codigoPais,
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: BUSINESS_CONFIG.ubicacion.coordenadas.latitud,
+        longitude: BUSINESS_CONFIG.ubicacion.coordenadas.longitud,
+      },
+      areaServed: {
+        "@type": "City",
+        name: BUSINESS_CONFIG.ubicacion.localidad,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: BUSINESS_CONFIG.horarios.aperturaSchema.diasIngles,
+          opens: BUSINESS_CONFIG.horarios.aperturaSchema.abre,
+          closes: BUSINESS_CONFIG.horarios.aperturaSchema.cierra,
+        },
+      ],
+      sameAs: BUSINESS_CONFIG.redesSociales
+        .filter((red) => red.tipo === "instagram")
+        .map((red) => red.url),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Servicios de peluquería y estética canina",
+        itemListElement: BUSINESS_CONFIG.servicios.map((servicio) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: servicio.nombre,
+            description: servicio.descripcion,
+          },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: Number(servicio.precioDesde.replace(/\D/g, "")),
+            priceCurrency: BUSINESS_CONFIG.seoLocal.moneda,
+          },
+        })),
+      },
+    }).replace(/</g, "\\u003c")
+  : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f3a68" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {urlCanonica && <link rel="canonical" href={urlCanonica} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={nombreSitio} />
+    {urlCanonica && <meta property="og:url" content={urlCanonica} />}
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenOgUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={BUSINESS_CONFIG.identidad.logoAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenOgUrl} />
+
+    <!-- Precarga de fuentes variables locales de Mailo's (Arima, Nunito y Cabin) -->
+    <link
+      rel="preload"
+      href={arimaVariableTtf}
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={nunitoVariableTtf}
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={cabinVariableTtf}
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+
+    <title>{titulo}</title>
+
+    <style is:inline set:html={cssFondoPagina} />
+
+    {
+      jsonLdNegocioLocal && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={jsonLdNegocioLocal}
+        />
+      )
+    }
+  </head>
+
+  <body class="relative isolate flex min-h-dvh flex-col bg-surface-bg text-text-main">
+    <div aria-hidden="true" class="page-backdrop"></div>
+
+    <a href="#contenido-principal" class="skip-link font-label">
+      Saltar al contenido principal
+    </a>
+
+    <Header
+      nombreMarca={BUSINESS_CONFIG.identidad.nombre}
+      logoImagen={BUSINESS_CONFIG.identidad.logoHeaderImagen}
+    />
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer
+      nombreMarca={BUSINESS_CONFIG.identidad.nombre}
+      subtituloMarca={BUSINESS_CONFIG.identidad.subtitulo}
+      direccion={BUSINESS_CONFIG.ubicacion.direccion}
+      comunaCiudad={BUSINESS_CONFIG.ubicacion.comunaCiudad}
+      googleMapsUrl={BUSINESS_CONFIG.ubicacion.googleMapsUrl}
+      telefonoWhatsApp={BUSINESS_CONFIG.contacto.telefonoWhatsApp}
+      telefonoVisible={BUSINESS_CONFIG.contacto.telefonoVisible}
+      horariosDetalle={BUSINESS_CONFIG.horarios.detalleDias}
+      modalidadHorario={BUSINESS_CONFIG.horarios.modalidad}
+      redesSociales={BUSINESS_CONFIG.redesSociales}
+      fraseCierre={BUSINESS_CONFIG.footer.fraseCierre}
+      anio={BUSINESS_CONFIG.footer.anio}
+      derechosTexto={BUSINESS_CONFIG.footer.derechosTexto}
+    />
+
+    {
+      import.meta.env.PROD && tokenCloudflareAnalytics && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: tokenCloudflareAnalytics })}
+        />
+      )
+    }
+  </body>
+</html>

@@ -1,0 +1,331 @@
+/* ==========================================================================
+   1. IMPORTACIÓN DE TAILWIND CSS (v4) Y FUENTES LOCALES DE MAILO'S
+   --------------------------------------------------------------------------
+   - Títulos: Arima (Variable wght 100..700)
+   - Subtítulos y etiquetas: Nunito (Variable wght 200..1000)
+   - Texto general: Cabin (Variable wdth 75..100, wght 400..700)
+   ========================================================================== */
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Arima";
+  src: url("./assets/Recursos_peluqueria/Fuentes/Arima/Arima-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("./assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabin";
+  src: url("./assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-VariableFont_wdth,wght.ttf")
+    format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabin";
+  src: url("./assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-Italic-VariableFont_wdth,wght.ttf")
+    format("truetype");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   2. SISTEMA DE DISEÑO STITCH - MAILO'S PELUQUERÍA Y ESTÉTICA CANINA
+   --------------------------------------------------------------------------
+   Paleta, elevación cromática, formas tipo píldora y par tipográfico
+   (`Plus Jakarta Sans` + `Nunito Sans`) definidos en la propuesta Stitch.
+   ========================================================================== */
+:root {
+  /* --- Primario: Azul Marino Zafiro --- */
+  --brand-primary: #1f3a68;
+  --brand-primary-hover: #142746;
+  --brand-primary-deep: #022451;
+  --brand-primary-light: #eef5fe;
+  --brand-on-primary: #ffffff;
+
+  /* --- Secundario: Celeste Pastel e Hielo --- */
+  --brand-secondary: #a8d0f8;
+  --brand-secondary-muted: #396285;
+  --brand-secondary-soft: #eff4ff;
+  --brand-surface-container: #e6eeff;
+  --brand-logo-bg: #eef1ff;
+
+  /* --- Acento Cálido: Coral Durazno --- */
+  --brand-accent: #ef9583;
+  --brand-accent-strong: #d96b55;
+  --brand-accent-light: #fff1ed;
+
+  /* --- Conversión: Verde WhatsApp --- */
+  --whatsapp-green: #22c35e;
+  --whatsapp-green-hover: #1ba851;
+
+  /* --- Superficies y Textos --- */
+  --surface-bg: #edf0ff;
+  --surface-bright: #fbfdff;
+  --surface-card: #ffffff;
+  --surface-muted: #eff4ff;
+
+  --text-main: #131c28;
+  --text-muted: #396285;
+  --border-subtle: #d7e4f7;
+
+  /* --- Tipografías Oficiales de Mailo's (Auto-hospedadas Variables) --- */
+  --font-heading-family: "Arima", system-ui, -apple-system, sans-serif;
+  --font-subtitle-family: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-body-family: "Cabin", system-ui, -apple-system, sans-serif;
+
+  /* --- Sombras Ambientales Tintadas en Azul Marino --- */
+  --shadow-soft: 0 8px 26px -4px rgba(31, 58, 104, 0.06);
+  --shadow-card: 0 14px 34px -6px rgba(31, 58, 104, 0.1);
+  --shadow-float: 0 20px 42px -10px rgba(31, 58, 104, 0.14);
+  --shadow-whatsapp: 0 10px 24px -2px rgba(34, 195, 94, 0.36);
+
+  color-scheme: light;
+  accent-color: var(--brand-primary);
+}
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-primary-deep: var(--brand-primary-deep);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-on-primary: var(--brand-on-primary);
+
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-muted: var(--brand-secondary-muted);
+  --color-brand-secondary-soft: var(--brand-secondary-soft);
+  --color-brand-surface-container: var(--brand-surface-container);
+  --color-brand-logo-bg: var(--brand-logo-bg);
+
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-strong: var(--brand-accent-strong);
+  --color-brand-accent-light: var(--brand-accent-light);
+
+  --color-whatsapp: var(--whatsapp-green);
+  --color-whatsapp-hover: var(--whatsapp-green-hover);
+
+  --color-surface-bg: var(--surface-bg);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-card: var(--surface-card);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-heading: var(--font-heading-family);
+  --font-subtitle: var(--font-subtitle-family);
+  --font-sans: var(--font-body-family);
+
+  --text-xs: 0.84375rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.96875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.09375rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.40625rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.6875rem;
+  --text-2xl--line-height: 1.28;
+  --text-3xl: 2.0625rem;
+  --text-3xl--line-height: 1.22;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.16;
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-whatsapp: var(--shadow-whatsapp);
+}
+
+/* ==========================================================================
+   3. ESTILOS BASE, TIPOGRAFÍA Y MICRO-INTERACCIONES ACCESIBLES
+   ========================================================================== */
+html {
+  scroll-padding-top: 5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  font-family: var(--font-body-family);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+
+.page-backdrop {
+  position: fixed;
+  top: -7svh;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--surface-bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+
+  @media (min-aspect-ratio: 3/4) {
+    top: -9dvh;
+    left: auto;
+    height: 109dvh;
+    width: calc(109dvh * 1080 / 1920);
+    background-size: 100% 100%;
+    background-position: right bottom;
+    mask-image: linear-gradient(to right, transparent 0%, black 16%);
+  }
+}
+
+.font-display {
+  font-family: var(--font-heading-family);
+  font-synthesis-weight: none;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+.font-subtitle,
+.font-label {
+  font-family: var(--font-subtitle-family);
+}
+
+.heading-hero {
+  font-size: clamp(2.1rem, 1.55rem + 2.2vw, 3.35rem);
+  text-wrap: balance;
+}
+
+.heading-section {
+  font-size: clamp(1.65rem, 1.35rem + 1.25vw, 2.4rem);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.skip-link:where(:not(:focus-visible, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.skip-link:where(:focus-visible, :active) {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--brand-on-primary);
+  box-shadow: var(--shadow-float);
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 2px;
+}
+
+:where(button, .btn-tactile) {
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out,
+    box-shadow 180ms ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 160ms ease-out,
+      border-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 180ms ease-out,
+      scale 140ms ease-out,
+      translate 180ms ease-out;
+
+    &:active {
+      scale: 0.98;
+    }
+  }
+}
+
+.carousel-track {
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-reveal {
+    transition:
+      opacity 260ms ease-out,
+      translate 260ms ease-out;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}
+
+::selection {
+  background-color: var(--brand-secondary);
+  color: var(--brand-primary);
+}

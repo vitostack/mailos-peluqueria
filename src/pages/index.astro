@@ -1,0 +1,126 @@
+---
+/* ==========================================================================
+   PÁGINA PRINCIPAL EN ASTRO - RUTA "/" (SRC/PAGES/INDEX.ASTRO)
+   --------------------------------------------------------------------------
+   Arquitectura de Islas:
+   - `Hero.astro`: Renderizado 100% como HTML estático (0 KB de JS).
+   - `CarouselBeforeAfter.tsx`: Isla interactiva React (`client:idle`) con
+     imágenes pre-optimizadas en AVIF + WebP responsivos.
+   - `BookingBuilder.tsx`: Isla interactiva React (`client:visible`).
+   ========================================================================== */
+
+import { statSync } from "node:fs";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import CarouselBeforeAfter from "../components/CarouselBeforeAfter";
+import BookingBuilder from "../components/BookingBuilder";
+import { BUSINESS_CONFIG } from "../config/business";
+import type {
+  CasoAntesDespuesOptimizado,
+  ImagenOptimizadaCarrusel,
+} from "../types/business";
+
+const ANCHOS_CARRUSEL = [260, 420, 660];
+
+async function optimizarMitadCarrusel(
+  metadata: ImageMetadata,
+): Promise<ImagenOptimizadaCarrusel> {
+  let fuente: ImageMetadata = metadata;
+  if (import.meta.env.DEV) {
+    const rutaLocal = (metadata as ImageMetadata & { fsPath?: string }).fsPath;
+    let versionDev = "dev";
+    if (rutaLocal) {
+      try {
+        versionDev = String(Math.trunc(statSync(rutaLocal).mtimeMs));
+      } catch {
+        versionDev = String(Date.now());
+      }
+    }
+    const separador = metadata.src.includes("?") ? "&" : "?";
+    fuente = {
+      ...metadata,
+      src: `${metadata.src}${separador}v=${versionDev}`,
+    };
+  }
+
+  const [avif, webp] = await Promise.all([
+    getImage({
+      src: fuente,
+      widths: ANCHOS_CARRUSEL,
+      format: "avif",
+      quality: 68,
+    }),
+    getImage({
+      src: fuente,
+      widths: ANCHOS_CARRUSEL,
+      format: "webp",
+      quality: 78,
+    }),
+  ]);
+
+  return {
+    src: webp.src,
+    avifSrcSet: avif.srcSet.attribute,
+    webpSrcSet: webp.srcSet.attribute,
+    width: Number(webp.attributes.width) || metadata.width,
+    height: Number(webp.attributes.height) || metadata.height,
+  };
+}
+
+const casosOptimizados: CasoAntesDespuesOptimizado[] = await Promise.all(
+  BUSINESS_CONFIG.carruselAntesDespues.casos.map(async (caso) => {
+    const [antes, despues] = await Promise.all([
+      optimizarMitadCarrusel(caso.imagenAntes),
+      optimizarMitadCarrusel(caso.imagenDespues),
+    ]);
+
+    return {
+      id: caso.id,
+      nombreMascota: caso.nombreMascota,
+      antes,
+      despues,
+    };
+  }),
+);
+---
+
+<BaseLayout
+  titulo={`${BUSINESS_CONFIG.identidad.nombre} | ${BUSINESS_CONFIG.identidad.subtitulo} en Hualpén`}
+  descripcion="Mailo's Peluquería y Estética Canina en Hualpén. Bienestar físico y emocional sin estrés para tu mascota. Cotiza por peso y agenda tu hora por WhatsApp."
+  incluirJsonLdLocal={true}
+>
+  <Hero
+    nombre={BUSINESS_CONFIG.identidad.nombre}
+    subtitulo={BUSINESS_CONFIG.identidad.subtitulo}
+    esloganCorto={BUSINESS_CONFIG.identidad.esloganCorto}
+    logoImagen={BUSINESS_CONFIG.identidad.logoImagen}
+    logoAlt={BUSINESS_CONFIG.identidad.logoAlt}
+    direccion={BUSINESS_CONFIG.ubicacion.direccion}
+    googleMapsUrl={BUSINESS_CONFIG.ubicacion.googleMapsUrl}
+    horarioAtencion={BUSINESS_CONFIG.horarios.resumenCorto}
+  />
+
+  <CarouselBeforeAfter
+    client:idle
+    titulo={BUSINESS_CONFIG.carruselAntesDespues.titulo}
+    subtitulo={BUSINESS_CONFIG.carruselAntesDespues.subtitulo}
+    casos={casosOptimizados}
+  />
+
+  <BookingBuilder
+    client:visible={{ rootMargin: "250px" }}
+    nombreNegocio={BUSINESS_CONFIG.identidad.nombre}
+    telefonoWhatsApp={BUSINESS_CONFIG.contacto.telefonoWhatsApp}
+    titulo={BUSINESS_CONFIG.agendar.titulo}
+    subtitulo={BUSINESS_CONFIG.agendar.subtitulo}
+    servicios={BUSINESS_CONFIG.servicios}
+    notaPrecios={BUSINESS_CONFIG.notaPrecios}
+    resumenHorario={BUSINESS_CONFIG.horarios.resumenCorto}
+    preferenciasHorario={BUSINESS_CONFIG.agendar.preferenciasHorario}
+    requisitosProtocolo={BUSINESS_CONFIG.agendar.requisitosProtocolo}
+    notaExtrasPresencial={BUSINESS_CONFIG.agendar.notaExtrasPresencial}
+    textoBotonWhatsApp={BUSINESS_CONFIG.agendar.textoBotonWhatsApp}
+  />
+</BaseLayout>

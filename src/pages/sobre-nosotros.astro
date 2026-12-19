@@ -1,0 +1,376 @@
+---
+/* ==========================================================================
+   PÁGINA "CONOCE LA HISTORIA DE MAILO'S" (ESTÉTICA STITCH — 0 KB JS)
+   --------------------------------------------------------------------------
+   Replica fielmente la composición editorial cálida de Stitch conectada al
+   100% con los datos y collages fotográficos reales de `src/config/business.ts`.
+   ========================================================================== */
+
+import { Picture } from "astro:assets";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock,
+  Heart,
+  MapPin,
+  ShieldCheck,
+  Stethoscope,
+} from "lucide-react";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BUSINESS_CONFIG } from "../config/business";
+
+const { identidad, sobreNosotros, ubicacion } = BUSINESS_CONFIG;
+---
+
+<BaseLayout
+  titulo={`Historia de ${identidad.nombre} | Peluquería Canina en Hualpén`}
+  descripcion="Conoce a Catalina Astudillo (Técnico Veterinaria y Peluquera Canina), la historia de Mailo y Freyja, y nuestra ubicación en Hualpén."
+>
+  <div class="mx-auto w-full max-w-4xl space-y-12 px-4 py-6 sm:space-y-16 sm:px-6 sm:py-10">
+    <!-- 1. BOTÓN VOLVER & PORTADA EDITORIAL CÁLIDA -->
+    <section class="space-y-6">
+      <div>
+        <a
+          href="/"
+          class="btn-tactile font-label group inline-flex min-h-9 items-center gap-2 rounded-full border border-brand-secondary/35 bg-brand-primary-light px-4 py-2 text-xs font-bold text-brand-primary hover:bg-brand-secondary/35 sm:text-sm"
+        >
+          <ArrowLeft
+            className="h-4 w-4 transition-transform motion-safe:group-hover:-translate-x-1"
+            aria-hidden="true"
+          />
+          <span>Volver al Inicio</span>
+        </a>
+      </div>
+
+      <!-- Tarjeta Portada con Degradado Pastel Celeste -> Blanco -> Coral Suave -->
+      <div class="relative flex flex-col items-center gap-8 overflow-hidden rounded-3xl border border-brand-secondary/45 bg-gradient-to-br from-brand-primary-light via-surface-bright to-brand-accent-light p-6 text-center shadow-soft sm:flex-row sm:p-10 sm:text-start">
+        <!-- Emblema Inclinado de Mailo's -->
+        <div class="relative shrink-0">
+          <div class="flex h-30 w-30 flex-col items-center justify-center rounded-3xl border border-brand-secondary/50 bg-surface-card p-2.5 text-center shadow-card transition-transform motion-safe:-rotate-2 motion-safe:hover:rotate-0 sm:h-34 sm:w-34">
+            <div class="mb-1.5 h-18 w-18 overflow-hidden rounded-2xl bg-brand-logo-bg sm:h-20 sm:w-20">
+              <Picture
+                src={identidad.logoImagen}
+                formats={["avif", "webp"]}
+                widths={[80, 160]}
+                sizes="(min-width: 640px) 80px, 72px"
+                alt={identidad.logoAlt}
+                loading="eager"
+                pictureAttributes={{ class: "block h-full w-full" }}
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <span class="font-display text-sm font-extrabold tracking-tight text-brand-primary">
+              {identidad.nombre}
+            </span>
+            <span class="font-label text-[0.5625rem] font-bold tracking-wider uppercase text-brand-accent-strong">
+              Pet Spa
+            </span>
+          </div>
+
+          <div
+            aria-hidden="true"
+            class="absolute -right-2 -bottom-2 rounded-full bg-brand-accent p-1.5 text-white shadow-md"
+          >
+            <Heart className="h-4 w-4 fill-current" />
+          </div>
+        </div>
+
+        <!-- Textos de Portada -->
+        <div class="flex-1 space-y-3">
+          <div class="font-label inline-flex items-center gap-2 rounded-full border border-brand-accent/35 bg-brand-accent-light px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-brand-accent-strong">
+            <span class="h-2 w-2 rounded-full bg-brand-accent motion-safe:animate-pulse"></span>
+            <span>{identidad.profesionalRol}</span>
+          </div>
+
+          <h1 class="font-display text-2xl font-extrabold tracking-tight text-brand-primary sm:text-4xl">
+            {sobreNosotros.tituloPagina}
+          </h1>
+
+          <p class="font-subtitle max-w-xl text-base font-semibold leading-relaxed text-brand-primary/80 sm:text-lg">
+            {sobreNosotros.introduccion}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 sm:justify-start">
+            <span class="font-label inline-flex items-center gap-1.5 rounded-full border border-brand-secondary/50 bg-surface-card/85 px-3 py-1 text-xs font-semibold text-brand-primary">
+              <MapPin
+                className="h-3.5 w-3.5 text-brand-accent-strong"
+                aria-hidden="true"
+              />
+              <span>{ubicacion.comunaCiudad}</span>
+            </span>
+            <span class="font-label inline-flex items-center gap-1.5 rounded-full border border-brand-secondary/50 bg-surface-card/85 px-3 py-1 text-xs font-semibold text-brand-primary">
+              <Clock
+                className="h-3.5 w-3.5 text-brand-secondary-muted"
+                aria-hidden="true"
+              />
+              <span>Sesiones a su propio ritmo</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRES BLOQUES NARRATIVOS ALTERNADOS -->
+    <section class="space-y-10 sm:space-y-14">
+      {sobreNosotros.bloquesHistoria.map((bloque, indice) => {
+        const esSegundoBloque = indice === 1;
+        const esTercerBloque = indice === 2;
+        const fondoFoto =
+          bloque.temaImagen === "lavender" ? "bg-[#edf1fe]" : "bg-[#1f3b6d]";
+
+        return (
+          <article
+            class:list={[
+              "flex flex-col items-center gap-8 rounded-3xl border p-6 shadow-soft transition-shadow hover:shadow-card sm:p-8 md:flex-row",
+              esSegundoBloque
+                ? "border-brand-secondary/35 bg-gradient-to-br from-brand-primary-light/70 via-surface-card to-brand-primary-light/30"
+                : "border-brand-primary-light bg-surface-card",
+            ]}
+          >
+            <!-- Texto Narrativo -->
+            <div
+              class:list={[
+                "flex-1 space-y-4",
+                esSegundoBloque ? "order-2 md:order-2" : "order-2 md:order-1",
+              ]}
+            >
+              <div
+                class:list={[
+                  "font-label inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase",
+                  esSegundoBloque
+                    ? "border border-brand-accent/30 bg-brand-accent-light text-brand-accent-strong"
+                    : "bg-brand-primary-light text-brand-primary",
+                ]}
+              >
+                <span aria-hidden="true">{esSegundoBloque ? "🐾" : esTercerBloque ? "🐶" : "🌸"}</span>
+                <span>{bloque.etiqueta}</span>
+              </div>
+
+              <h2 class="font-display text-xl font-extrabold tracking-tight text-brand-primary sm:text-2xl">
+                {bloque.titulo}
+              </h2>
+
+              {indice === 0 && (
+                <div class="font-label inline-block rounded-lg bg-brand-accent-light px-3 py-0.5 text-xs font-bold text-brand-accent-strong">
+                  {identidad.profesionalRol}
+                </div>
+              )}
+
+              <div class="space-y-3 text-sm leading-relaxed text-brand-primary/85 sm:text-base">
+                {bloque.parrafos.map((parrafo) => (
+                  <p>{parrafo}</p>
+                ))}
+              </div>
+
+              {indice === 0 && (
+                <div class="font-label flex flex-wrap gap-2 pt-1 text-xs font-bold text-brand-primary">
+                  <span class="rounded-lg border border-brand-secondary/45 bg-brand-primary-light px-2.5 py-1">
+                    <span aria-hidden="true">✓ </span>Manejo Respetuoso
+                  </span>
+                  <span class="rounded-lg border border-brand-secondary/45 bg-brand-primary-light px-2.5 py-1">
+                    <span aria-hidden="true">✓ </span>Enfoque Veterinario
+                  </span>
+                  <span class="rounded-lg border border-brand-secondary/45 bg-brand-primary-light px-2.5 py-1">
+                    <span aria-hidden="true">✓ </span>Sin Estrés
+                  </span>
+                </div>
+              )}
+
+              {esTercerBloque && (
+                <div class="font-label inline-flex items-center gap-2 rounded-xl bg-brand-accent-light px-3 py-1.5 text-xs font-bold text-brand-accent-strong">
+                  <span><span aria-hidden="true">❤️ </span>Inspiradora de nuestro servicio &ldquo;El baño de Freyja&rdquo;</span>
+                </div>
+              )}
+            </div>
+
+            <!-- Marco Fotográfico con Halo Difuminado Estilo Stitch -->
+            {bloque.imagen && (
+              <div
+                class:list={[
+                  "flex w-full justify-center md:w-5/12",
+                  esSegundoBloque ? "order-1 md:order-1" : "order-1 md:order-2",
+                ]}
+              >
+                <div class="group relative w-full">
+                  <div
+                    aria-hidden="true"
+                    class:list={[
+                      "pointer-events-none absolute -inset-2.5 rounded-3xl opacity-55 blur-md transition duration-300 group-hover:opacity-85",
+                      esSegundoBloque
+                        ? "bg-gradient-to-br from-brand-accent/45 to-brand-secondary/45"
+                        : esTercerBloque
+                          ? "bg-gradient-to-tr from-whatsapp/25 to-brand-secondary/55"
+                          : "bg-gradient-to-tr from-brand-secondary to-brand-accent/35",
+                    ]}
+                  >
+                  </div>
+
+                  <div
+                    class:list={[
+                      "relative overflow-hidden rounded-3xl border-4 border-surface-card p-2 shadow-float",
+                      fondoFoto,
+                    ]}
+                  >
+                    <Picture
+                      src={bloque.imagen}
+                      formats={["avif", "webp"]}
+                      widths={[380, 640, 960]}
+                      sizes="(min-width: 768px) 360px, calc(100vw - 4.5rem)"
+                      alt={bloque.imagenAlt ?? bloque.titulo}
+                      loading={indice === 0 ? "eager" : "lazy"}
+                      fetchpriority={indice === 0 ? "high" : undefined}
+                      pictureAttributes={{ class: "block w-full" }}
+                      class="w-full rounded-2xl object-contain transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </section>
+
+    <!-- 3. DOS TARJETAS LADO A LADO: NUESTRO COMPROMISO + ¿DÓNDE ENCONTRARNOS? -->
+    <section class="grid grid-cols-1 gap-6 pt-2 md:grid-cols-2">
+      <!-- Tarjeta Izquierda: Nuestro Compromiso -->
+      <div class="flex flex-col justify-between space-y-6 rounded-3xl border border-brand-secondary/40 bg-gradient-to-b from-surface-card to-brand-primary-light/45 p-6 shadow-soft sm:p-8">
+        <div class="space-y-4">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-secondary/40 bg-brand-primary-light text-brand-primary">
+            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+          </div>
+
+          <h2 class="font-display text-xl font-extrabold tracking-tight text-brand-primary sm:text-2xl">
+            Nuestro Compromiso
+          </h2>
+
+          <p class="text-xs text-brand-primary/75 sm:text-sm">
+            Cada sesión en {identidad.nombre} se guía por tres pilares fundamentales de profesionalismo y cariño:
+          </p>
+
+          <div class="space-y-3 pt-1">
+            {sobreNosotros.pilaresTrabajo.map((pilar) => (
+              <div class="flex items-start gap-3 rounded-2xl border border-brand-primary-light bg-surface-card p-3.5 shadow-2xs">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp-hover">
+                  <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
+                </span>
+                <p class="font-label text-xs font-bold leading-relaxed text-brand-primary sm:text-sm">
+                  {pilar}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="font-label flex items-center gap-2 border-t border-brand-secondary/30 pt-4 text-xs font-semibold text-brand-primary/75">
+          <Stethoscope className="h-4 w-4 shrink-0 text-brand-secondary-muted" aria-hidden="true" />
+          <span>Cuidado veterinario preventivo en cada atención</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta Derecha: ¿Dónde encontrarnos? -->
+      <div class="flex flex-col justify-between space-y-6 rounded-3xl border border-brand-secondary/40 bg-surface-card p-6 shadow-soft sm:p-8">
+        <div class="space-y-4">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-secondary/40 bg-brand-primary-light text-brand-accent-strong">
+            <MapPin className="h-6 w-6" aria-hidden="true" />
+          </div>
+
+          <div>
+            <span class="font-label text-xs font-bold tracking-wider uppercase text-brand-accent-strong">
+              Ubicación Boutique
+            </span>
+            <h2 class="font-display mt-0.5 text-xl font-extrabold tracking-tight text-brand-primary sm:text-2xl">
+              ¿Dónde encontrarnos?
+            </h2>
+            <p class="font-label mt-1 text-sm font-bold text-brand-primary">
+              <span aria-hidden="true">🏠 </span>{ubicacion.direccion}
+            </p>
+          </div>
+
+          {ubicacion.mapaImagen && (
+            <a
+              href={ubicacion.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Abrir mapa de ${ubicacion.direccion} en Google Maps`}
+              class="group relative block overflow-hidden rounded-2xl border border-brand-secondary/40 shadow-2xs"
+            >
+              <Picture
+                src={ubicacion.mapaImagen}
+                formats={["avif", "webp"]}
+                widths={[400, 760]}
+                sizes="(min-width: 768px) 380px, calc(100vw - 5rem)"
+                alt={ubicacion.mapaImagenAlt ?? `Mapa de ${ubicacion.direccion}`}
+                loading="lazy"
+                pictureAttributes={{ class: "block w-full" }}
+                class="h-40 w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+              />
+              <div class="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-brand-primary/75 via-transparent to-transparent p-3">
+                <span class="font-label text-xs font-bold text-white">
+                  <span aria-hidden="true">📌 </span>{ubicacion.comunaCiudad}
+                </span>
+              </div>
+            </a>
+          )}
+
+          <ol class="space-y-2 pt-1">
+            {ubicacion.referencias.map((refTexto, idx) => (
+              <li class="flex items-center gap-2.5 text-xs font-semibold text-brand-primary/85 sm:text-sm">
+                <span class="font-label flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-[0.6875rem] font-extrabold text-brand-primary">
+                  {idx + 1}
+                </span>
+                <span>{refTexto}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <a
+          href={ubicacion.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-tactile font-label flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-brand-secondary/40 bg-brand-primary-light px-4 py-3 text-xs font-bold text-brand-primary shadow-2xs hover:bg-brand-secondary/35 sm:text-sm"
+        >
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Abrir en Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. BANNER FINAL EN AZUL MARINO PROFUNDO ESTILO STITCH -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-primary via-[#2a4c84] to-brand-primary p-8 text-center text-white shadow-float sm:p-12">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-10 -bottom-10 h-44 w-44 rounded-full bg-white/5"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-10 -left-10 h-44 w-44 rounded-full bg-brand-secondary/10"
+      >
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-xl space-y-4">
+        <span class="font-label inline-block rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold tracking-wider uppercase text-brand-secondary backdrop-blur-md">
+          <span aria-hidden="true">🐾 </span>Atención Boutique en Hualpén
+        </span>
+        <h2 class="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+          ¿Listo/a para regalonear a tu peludito?
+        </h2>
+        <p class="font-subtitle text-base font-semibold text-white/85 sm:text-lg">
+          Reserva una sesión con amor, calma y respeto en nuestro configurador personalizado.
+        </p>
+        <div class="pt-2">
+          <a
+            href="/#agendar"
+            class="btn-tactile font-label inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-8 py-3.5 text-sm font-extrabold text-white shadow-whatsapp hover:bg-whatsapp-hover sm:text-base"
+          >
+            <span>Ir a Cotizar y Agendar Hora</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

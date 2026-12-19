@@ -1,0 +1,80 @@
+---
+/* ==========================================================================
+   HEADER BOUTIQUE STITCH (SRC/COMPONENTS/HEADER.ASTRO — 0 KB JS)
+   ========================================================================== */
+
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ArrowLeft } from "lucide-react";
+
+interface Props {
+  nombreMarca: string;
+  logoImagen: ImageMetadata;
+}
+
+const { nombreMarca, logoImagen } = Astro.props;
+
+const rutaActual = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const estaEnSobreNosotros = rutaActual === "/sobre-nosotros";
+const enlaceAgendar = rutaActual === "/" ? "#agendar" : "/#agendar";
+---
+
+<header class="sticky top-0 z-50 border-b border-brand-primary-light bg-surface-bright/90 shadow-[0_1px_10px_rgba(31,58,104,0.05)] backdrop-blur-xl">
+  <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:min-h-18 sm:px-6">
+    <!-- IZQUIERDA: IDENTIDAD DE MARCA -->
+    <a
+      href="/"
+      aria-current={rutaActual === "/" ? "page" : undefined}
+      class="btn-tactile group flex shrink-0 items-center gap-2.5 rounded-2xl py-1 pr-2"
+    >
+      <span class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border border-brand-secondary/50 bg-brand-logo-bg p-1.5 shadow-2xs transition-transform motion-safe:group-hover:scale-105 sm:h-11 sm:w-11">
+        <Picture
+          src={logoImagen}
+          formats={["avif", "webp"]}
+          widths={[44, 88]}
+          sizes="44px"
+          alt=""
+          loading="eager"
+          pictureAttributes={{ class: "block h-full w-full" }}
+          class="h-full w-full object-contain"
+        />
+      </span>
+
+      <span class="flex flex-col">
+        <span class="font-display text-lg font-extrabold tracking-tight text-brand-primary leading-none sm:text-xl">
+          {nombreMarca}
+        </span>
+        <span class="font-label mt-1 hidden text-[0.625rem] font-bold tracking-widest uppercase text-text-muted sm:block">
+          Peluquería Canina
+        </span>
+      </span>
+    </a>
+
+    <!-- DERECHA: DOS PÍLDORAS DE NAVEGACIÓN -->
+    <nav aria-label="Principal" class="flex items-center gap-2 sm:gap-2.5">
+      {estaEnSobreNosotros ? (
+        <a
+          href="/"
+          class="btn-tactile font-label inline-flex min-h-9.5 items-center gap-1.5 rounded-full bg-brand-surface-container px-3 py-2 text-[0.8125rem] font-bold text-text-muted hover:bg-brand-secondary/45 hover:text-brand-primary sm:px-4 sm:text-sm"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Inicio</span>
+        </a>
+      ) : (
+        <a
+          href="/sobre-nosotros/"
+          class="btn-tactile font-label inline-flex min-h-9.5 items-center justify-center rounded-full bg-brand-surface-container px-3 py-2 text-[0.8125rem] font-bold text-text-muted hover:bg-brand-secondary/45 hover:text-brand-primary sm:px-4 sm:text-sm"
+        >
+          <span>Nuestra Historia</span>
+        </a>
+      )}
+
+      <a
+        href={enlaceAgendar}
+        class="btn-tactile font-label inline-flex min-h-9.5 items-center justify-center rounded-full bg-brand-primary px-3.5 py-2 text-[0.8125rem] font-bold text-white shadow-[0_4px_12px_-2px_rgba(31,58,104,0.25)] hover:bg-brand-primary-hover sm:px-5 sm:text-sm"
+      >
+        <span>Agendar hora</span>
+      </a>
+    </nav>
+  </div>
+</header>
