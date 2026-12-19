@@ -47,8 +47,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   },
 
   /* ============== 2. CONTACTO WHATSAPP ============== */
-  /* IMPORTANTE: Reemplaza este número de ejemplo por el WhatsApp real de Catalina
-     (sin signo "+" ni espacios, código de Chile 569 + 8 dígitos). */
+  /* Formato internacional sin signo "+" ni espacios (código de Chile 569 + 8 dígitos). */
   contacto: {
     telefonoWhatsApp: "56998409174",
     telefonoVisible: "+56 9 9840 9174",

@@ -1,57 +1,135 @@
 /* ==========================================================================
-   1. IMPORTACIÓN DE TAILWIND CSS (v4) Y FUENTES LOCALES DE MAILO'S
+   1. IMPORTACIÓN DE TAILWIND CSS (v4) Y FUENTES WEB WOFF2 DE MAILO'S
    --------------------------------------------------------------------------
-   - Títulos: Arima (Variable wght 100..700)
-   - Subtítulos y etiquetas: Nunito (Variable wght 200..1000)
-   - Texto general: Cabin (Variable wdth 75..100, wght 400..700)
+   - Títulos: Arima (Variable wght 100..700, WOFF2 subseteado)
+   - Subtítulos y etiquetas: Nunito (Variable wght 200..1000, WOFF2 subseteado)
+   - Texto general: Cabin (Variable wght 400..700, WOFF2 subseteado)
    ========================================================================== */
 @import "tailwindcss";
 
+/* Arima — latin-ext + latin */
 @font-face {
   font-family: "Arima";
-  src: url("./assets/Recursos_peluqueria/Fuentes/Arima/Arima-VariableFont_wght.ttf")
-    format("truetype");
+  font-style: normal;
+  font-display: swap;
   font-weight: 100 700;
+  src: url("@fontsource-variable/arima/files/arima-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Arima";
   font-style: normal;
   font-display: swap;
+  font-weight: 100 700;
+  src: url("@fontsource-variable/arima/files/arima-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Nunito Normal — latin-ext + latin */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
   font-family: "Nunito";
-  src: url("./assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-VariableFont_wght.ttf")
-    format("truetype");
-  font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
+  font-weight: 200 1000;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Nunito Italic — latin-ext + latin */
+@font-face {
+  font-family: "Nunito";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-ext-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
   font-family: "Nunito";
-  src: url("./assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-Italic-VariableFont_wght.ttf")
-    format("truetype");
-  font-weight: 200 1000;
   font-style: italic;
   font-display: swap;
+  font-weight: 200 1000;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Cabin Normal — latin-ext + latin */
 @font-face {
   font-family: "Cabin";
-  src: url("./assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-VariableFont_wdth,wght.ttf")
-    format("truetype");
-  font-weight: 400 700;
-  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
+  font-weight: 400 700;
+  src: url("@fontsource-variable/cabin/files/cabin-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
   font-family: "Cabin";
-  src: url("./assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-Italic-VariableFont_wdth,wght.ttf")
-    format("truetype");
+  font-style: normal;
+  font-display: swap;
   font-weight: 400 700;
-  font-stretch: 75% 100%;
+  src: url("@fontsource-variable/cabin/files/cabin-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Cabin Italic — latin-ext + latin */
+@font-face {
+  font-family: "Cabin";
   font-style: italic;
   font-display: swap;
+  font-weight: 400 700;
+  src: url("@fontsource-variable/cabin/files/cabin-latin-ext-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Cabin";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("@fontsource-variable/cabin/files/cabin-latin-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ==========================================================================
@@ -77,12 +155,12 @@
 
   /* --- Acento Cálido: Coral Durazno --- */
   --brand-accent: #ef9583;
-  --brand-accent-strong: #d96b55;
+  --brand-accent-strong: #b54732;
   --brand-accent-light: #fff1ed;
 
-  /* --- Conversión: Verde WhatsApp --- */
-  --whatsapp-green: #22c35e;
-  --whatsapp-green-hover: #1ba851;
+  /* --- Conversión: Verde WhatsApp (WCAG AA >= 4.5:1 con texto blanco) --- */
+  --whatsapp-green: #15803d;
+  --whatsapp-green-hover: #166534;
 
   /* --- Superficies y Textos --- */
   --surface-bg: #edf0ff;
@@ -103,7 +181,7 @@
   --shadow-soft: 0 8px 26px -4px rgba(31, 58, 104, 0.06);
   --shadow-card: 0 14px 34px -6px rgba(31, 58, 104, 0.1);
   --shadow-float: 0 20px 42px -10px rgba(31, 58, 104, 0.14);
-  --shadow-whatsapp: 0 10px 24px -2px rgba(34, 195, 94, 0.36);
+  --shadow-whatsapp: 0 10px 24px -2px rgba(21, 128, 61, 0.34);
 
   color-scheme: light;
   accent-color: var(--brand-primary);

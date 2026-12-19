@@ -314,7 +314,7 @@ function BookingBuilder({
                       }`}
                     >
                       {servicio.destacado && (
-                        <span className="font-label absolute -top-2.5 right-4 inline-flex items-center gap-1 rounded-full bg-brand-accent px-2.5 py-0.5 text-[0.6875rem] font-bold text-white shadow-xs">
+                        <span className="font-label absolute -top-2.5 right-4 inline-flex items-center gap-1 rounded-full bg-brand-accent-strong px-2.5 py-0.5 text-[0.6875rem] font-bold text-white shadow-xs">
                           <Star
                             className="h-3 w-3 fill-current"
                             aria-hidden="true"

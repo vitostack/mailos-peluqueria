@@ -10,9 +10,9 @@
 import { statSync } from "node:fs";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import arimaVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Arima/Arima-VariableFont_wght.ttf?url";
-import nunitoVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Nunito/Nunito-VariableFont_wght.ttf?url";
-import cabinVariableTtf from "../assets/Recursos_peluqueria/Fuentes/Cabin/Cabin-VariableFont_wdth,wght.ttf?url";
+import arimaLatinWoff2 from "@fontsource-variable/arima/files/arima-latin-wght-normal.woff2?url";
+import nunitoLatinWoff2 from "@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url";
+import cabinLatinWoff2 from "@fontsource-variable/cabin/files/cabin-latin-wght-normal.woff2?url";
 import "../index.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -207,26 +207,27 @@ const jsonLdNegocioLocal = incluirJsonLdLocal
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={imagenOgUrl} />
 
-    <!-- Precarga de fuentes variables locales de Mailo's (Arima, Nunito y Cabin) -->
+    <!-- Precarga de fuentes variables WOFF2 subseteadas (Arima, Nunito y Cabin) -->
     <link
       rel="preload"
-      href={arimaVariableTtf}
+      href={arimaLatinWoff2}
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={nunitoVariableTtf}
+      href={nunitoLatinWoff2}
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={cabinVariableTtf}
+      href={cabinLatinWoff2}
       as="font"
-      type="font/ttf"
+      type="font/woff2"
+      fetchpriority="low"
       crossorigin
     />
 

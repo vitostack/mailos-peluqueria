@@ -60,12 +60,20 @@ async function optimizarMitadCarrusel(
     }),
   ]);
 
+  const respaldoWebp = webp.srcSet.values[webp.srcSet.values.length - 1];
+  const anchoRespaldo =
+    respaldoWebp?.transform.width ??
+    ANCHOS_CARRUSEL[ANCHOS_CARRUSEL.length - 1];
+  const altoRespaldo = Math.round(
+    (metadata.height / metadata.width) * anchoRespaldo,
+  );
+
   return {
-    src: webp.src,
+    src: respaldoWebp ? respaldoWebp.url : webp.src,
     avifSrcSet: avif.srcSet.attribute,
     webpSrcSet: webp.srcSet.attribute,
-    width: Number(webp.attributes.width) || metadata.width,
-    height: Number(webp.attributes.height) || metadata.height,
+    width: anchoRespaldo,
+    height: altoRespaldo,
   };
 }
 
