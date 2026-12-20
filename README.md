@@ -34,7 +34,6 @@ Construido con **Astro 7**, **Tailwind CSS v4** e **Islas de React 19**, y confi
 ├── public/
 │   ├── _headers                 # Cabeceras de seguridad HTTP y caché inmutable para /_astro/*
 │   ├── og-mailos.jpg            # Imagen Open Graph para vista previa en WhatsApp y redes
-│   ├── robots.txt               # Reglas de rastreo y enlace al sitemap
 │   └── favicon.*                # Iconos del sitio y Apple Touch Icon
 ├── src/
 │   ├── assets/
@@ -54,6 +53,7 @@ Construido con **Astro 7**, **Tailwind CSS v4** e **Islas de React 19**, y confi
 │   │   ├── index.astro          # Página principal "/" (Hero + Carrusel + Cotizador)
 │   │   ├── sobre-nosotros.astro # Página "/sobre-nosotros/" con la historia de Mailo's (0 KB JS)
 │   │   ├── 404.astro            # Página 404 personalizada con noindex (0 KB JS)
+│   │   ├── robots.txt.ts        # Generación estática de /robots.txt según SITE_URL
 │   │   └── sitemap.xml.ts       # Generación estática de /sitemap.xml
 │   ├── types/
 │   │   └── business.ts          # Interfaces TypeScript estrictas de la configuración
@@ -73,4 +73,4 @@ Construido con **Astro 7**, **Tailwind CSS v4** e **Islas de React 19**, y confi
 2. **Paleta de colores y estilos base:**
    Edita las variables y utilidades en `src/index.css`.
 3. **Dominio de producción y despliegue:**
-   Revisa `wrangler.jsonc`, `astro.config.mjs` y `public/robots.txt`.
+   Revisa `wrangler.jsonc` y `astro.config.mjs` (o la variable `SITE_URL`).

@@ -19,7 +19,7 @@ const urlSitio =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : undefined) ||
   process.env.URL ||
-  "https://peluqueria-mailos.provoste-tech.workers.dev";
+  "https://peluqueria-mailos.vitostack.workers.dev";
 
 export default defineConfig({
   site: urlSitio,

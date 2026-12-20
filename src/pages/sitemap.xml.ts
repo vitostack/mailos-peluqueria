@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 const RUTAS_PUBLICAS = ["/", "/sobre-nosotros/"];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://peluqueria-mailos.provoste-tech.workers.dev");
+  const base = site ?? new URL("https://peluqueria-mailos.vitostack.workers.dev");
   const urlsXml = RUTAS_PUBLICAS.map((ruta) => {
     const loc = new URL(ruta, base).href;
     return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
