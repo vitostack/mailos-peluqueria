@@ -9,8 +9,8 @@ Construido con **Astro 7**, **Tailwind CSS v4** e **Islas de React 19**, y confi
 ## ✨ Características Actuales
 
 - **Arquitectura de Islas (0 KB JS en secciones estáticas):** Encabezado, portada (`Hero`), pie de página, historia (`/sobre-nosotros/`) y página `404` se sirven como HTML estático puro. Solo se hidratan en el cliente la galería Antes/Después (`client:idle`) y el cotizador de reservas (`client:visible`).
-- **Cotizador interactivo por WhatsApp:** Permite elegir servicio, tramo de peso, preferencia horaria, datos del tutor/mascota y confirmación del protocolo sanitario, mostrando una vista previa del mensaje antes de abrir `https://wa.me/...`.
-- **Imágenes y fuentes optimizadas:** Fotografías pre-generadas en **AVIF** y **WebP** responsivos mediante `astro:assets`, junto con fuentes variables auto-hospedadas (`Plus Jakarta Sans` y `Nunito Sans`) sin peticiones a terceros.
+- **Cotizador interactivo por WhatsApp:** Permite elegir servicio, tramo de peso, preferencia horaria, datos del tutor/mascota y confirmación del protocolo sanitario, mostrando una vista previa del mensaje antes de abrir `https://api.whatsapp.com/send...`.
+- **Imágenes y fuentes optimizadas:** Fotografías pre-generadas en **AVIF** y **WebP** responsivos mediante `astro:assets`, junto con fuentes variables WOFF2 auto-hospedadas (`Arima`, `Nunito` y `Cabin`) sin peticiones a terceros.
 - **SEO local y seguridad:** Metadatos Open Graph (`/og-mailos.jpg`), esquema JSON-LD `LocalBusiness` para Hualpén, `sitemap.xml` generado en compilación, `robots.txt` y cabeceras HTTP de seguridad y caché en `public/_headers`.
 - **Contenido centralizado:** Precios, horarios, textos, enlaces y fotografías del negocio viven en un único archivo tipado (`src/config/business.ts`).
 

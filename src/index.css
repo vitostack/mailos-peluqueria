@@ -135,8 +135,8 @@
 /* ==========================================================================
    2. SISTEMA DE DISEÑO STITCH - MAILO'S PELUQUERÍA Y ESTÉTICA CANINA
    --------------------------------------------------------------------------
-   Paleta, elevación cromática, formas tipo píldora y par tipográfico
-   (`Plus Jakarta Sans` + `Nunito Sans`) definidos en la propuesta Stitch.
+   Paleta, elevación cromática, formas tipo píldora y sistema tipográfico
+   (`Arima`, `Nunito` y `Cabin`) definidos para la identidad de Mailo's.
    ========================================================================== */
 :root {
   /* --- Primario: Azul Marino Zafiro --- */
@@ -287,10 +287,10 @@ body {
   background-position: center bottom;
 
   @media (min-aspect-ratio: 3/4) {
-    top: -9dvh;
+    top: -9lvh;
     left: auto;
-    height: 109dvh;
-    width: calc(109dvh * 1080 / 1920);
+    height: 109lvh;
+    width: calc(109lvh * 1080 / 1920);
     background-size: 100% 100%;
     background-position: right bottom;
     mask-image: linear-gradient(to right, transparent 0%, black 16%);

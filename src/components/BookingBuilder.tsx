@@ -12,7 +12,13 @@
      con burbuja simulada de WhatsApp (`#DCF8C6`) y doble check celeste.
    ========================================================================== */
 
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type SyntheticEvent,
+} from "react";
 import {
   AlertCircle,
   CalendarDays,
@@ -125,7 +131,9 @@ function BookingBuilder({
   const primerHorarioRef = useRef<HTMLInputElement | null>(null);
   const campoTutorRef = useRef<HTMLInputElement | null>(null);
   const campoMascotaRef = useRef<HTMLInputElement | null>(null);
+  const campoSaludRef = useRef<HTMLTextAreaElement | null>(null);
   const checkboxProtocoloRef = useRef<HTMLInputElement | null>(null);
+  const ultimoFinComposicionRef = useRef<number | null>(null);
   const temporizadorAnuncioRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
@@ -146,6 +154,35 @@ function BookingBuilder({
     temporizadorAnuncioRef.current = setTimeout(() => {
       setAnuncioAccesible(mensaje);
     }, 450);
+  };
+
+  const manejarEnterSiguiente = (
+    evento: KeyboardEvent<HTMLInputElement>,
+    valorActual: string,
+    marcarEditado: (valor: boolean) => void,
+    establecerError: (mensaje: string) => void,
+    etiquetaCampo: string,
+    mensajeError: string,
+    siguienteElemento: HTMLElement | null,
+  ) => {
+    if (evento.key !== "Enter") return;
+    if (
+      evento.nativeEvent.isComposing ||
+      (ultimoFinComposicionRef.current !== null &&
+        Math.abs(evento.timeStamp - ultimoFinComposicionRef.current) < 50)
+    ) {
+      return;
+    }
+
+    evento.preventDefault();
+    if (valorActual.trim().length === 0) {
+      marcarEditado(true);
+      establecerError(mensajeError);
+      anunciarConRetraso(`${etiquetaCampo}: ${mensajeError}`);
+      return;
+    }
+
+    siguienteElemento?.focus();
   };
 
   const servicioActual = servicios.find((s) => s.id === servicioIdActivo);
@@ -380,7 +417,7 @@ function BookingBuilder({
 
             {/* PASO 2: PESO APROXIMADO (CHIPS PÍLDORA) */}
             <div className="border-t border-brand-secondary/35 pt-5">
-              <fieldset className="space-y-3">
+              <fieldset disabled={!paso2Visible} className="space-y-3">
                 <legend
                   className={`font-label flex items-center gap-2.5 text-base font-bold transition-colors ${
                     paso2Visible
@@ -475,7 +512,7 @@ function BookingBuilder({
 
             {/* PASO 3: JORNADA DE PREFERENCIA (PÍLDORAS COMPLETAS) */}
             <div className="border-t border-brand-secondary/35 pt-5">
-              <fieldset className="space-y-2.5">
+              <fieldset disabled={!paso3Visible} className="space-y-2.5">
                 <legend
                   className={`font-label flex items-center gap-2.5 text-base font-bold transition-colors ${
                     paso3Visible
@@ -569,7 +606,7 @@ function BookingBuilder({
 
             {/* PASO 4: DATOS PARA LA FICHA (INPUTS PÍLDORA) */}
             <div className="border-t border-brand-secondary/35 pt-5">
-              <fieldset className="space-y-3.5">
+              <fieldset disabled={!paso4Visible} className="space-y-3.5">
                 <legend
                   className={`font-label flex items-center gap-2.5 text-base font-bold transition-colors ${
                     paso4Visible
@@ -633,6 +670,20 @@ function BookingBuilder({
                             setErrorTutor("");
                           }
                         }}
+                        onCompositionEnd={(e) => {
+                          ultimoFinComposicionRef.current = e.timeStamp;
+                        }}
+                        onKeyDown={(e) =>
+                          manejarEnterSiguiente(
+                            e,
+                            nombreTutor,
+                            setTutorEditado,
+                            setErrorTutor,
+                            "Tu nombre",
+                            MSG_ERROR_TUTOR,
+                            campoMascotaRef.current,
+                          )
+                        }
                         onBlur={() => {
                           if (tutorEditado && nombreTutor.trim().length === 0) {
                             setErrorTutor(MSG_ERROR_TUTOR);
@@ -642,7 +693,7 @@ function BookingBuilder({
                           }
                         }}
                         placeholder="Ej. Valentina Castro"
-                        className={`min-h-12 w-full rounded-full border bg-surface-card px-4 py-2.5 text-base text-text-main shadow-2xs placeholder:text-text-muted/55 focus:bg-brand-secondary-soft/40 ${
+                        className={`min-h-12 w-full rounded-full border bg-surface-card px-4 py-2.5 text-base text-text-main shadow-2xs placeholder:text-text-muted/85 focus:bg-brand-secondary-soft/40 ${
                           errorTutor
                             ? "border-red-500 bg-red-50/40 focus:border-red-600"
                             : "border-brand-secondary/55 focus:border-brand-primary"
@@ -703,6 +754,20 @@ function BookingBuilder({
                             setErrorMascota("");
                           }
                         }}
+                        onCompositionEnd={(e) => {
+                          ultimoFinComposicionRef.current = e.timeStamp;
+                        }}
+                        onKeyDown={(e) =>
+                          manejarEnterSiguiente(
+                            e,
+                            nombreMascota,
+                            setMascotaEditada,
+                            setErrorMascota,
+                            "Nombre de tu mascota",
+                            MSG_ERROR_MASCOTA,
+                            campoSaludRef.current,
+                          )
+                        }
                         onBlur={() => {
                           if (
                             mascotaEditada &&
@@ -715,7 +780,7 @@ function BookingBuilder({
                           }
                         }}
                         placeholder="Ej. Mailo"
-                        className={`min-h-12 w-full rounded-full border bg-surface-card px-4 py-2.5 text-base text-text-main shadow-2xs placeholder:text-text-muted/55 focus:bg-brand-secondary-soft/40 ${
+                        className={`min-h-12 w-full rounded-full border bg-surface-card px-4 py-2.5 text-base text-text-main shadow-2xs placeholder:text-text-muted/85 focus:bg-brand-secondary-soft/40 ${
                           errorMascota
                             ? "border-red-500 bg-red-50/40 focus:border-red-600"
                             : "border-brand-secondary/55 focus:border-brand-primary"
@@ -744,6 +809,7 @@ function BookingBuilder({
                         informar? (Opcional)
                       </label>
                       <textarea
+                        ref={campoSaludRef}
                         id="campo-salud"
                         name="condicionSalud"
                         rows={2}
@@ -754,7 +820,7 @@ function BookingBuilder({
                           if (enlaceConfirmacion) setEnlaceConfirmacion("");
                         }}
                         placeholder="Déjalo en blanco si está sanito/a, o indícalo aquí."
-                        className="w-full resize-y rounded-2xl border border-brand-secondary/55 bg-surface-card px-4 py-3 text-base text-text-main shadow-2xs placeholder:text-text-muted/55 focus:border-brand-primary focus:bg-brand-secondary-soft/40"
+                        className="w-full resize-y rounded-2xl border border-brand-secondary/55 bg-surface-card px-4 py-3 text-base text-text-main shadow-2xs placeholder:text-text-muted/85 focus:border-brand-primary focus:bg-brand-secondary-soft/40"
                       />
                     </div>
                   </div>
@@ -764,7 +830,7 @@ function BookingBuilder({
 
             {/* PASO 5: PROTOCOLO DE INGRESO MAILO'S */}
             <div className="border-t border-brand-secondary/35 pt-5">
-              <fieldset className="space-y-3">
+              <fieldset disabled={!paso5Visible} className="space-y-3">
                 <legend
                   className={`font-label flex items-center gap-2.5 text-base font-bold transition-colors ${
                     paso5Visible
@@ -883,7 +949,7 @@ function BookingBuilder({
                     className={`font-label text-end font-bold ${
                       servicioActual
                         ? "text-brand-primary"
-                        : "text-text-muted/70"
+                        : "text-text-muted"
                     }`}
                   >
                     {servicioActual
@@ -897,7 +963,7 @@ function BookingBuilder({
                     className={`font-label font-bold ${
                       tramoPesoActual
                         ? "text-brand-primary"
-                        : "text-text-muted/70"
+                        : "text-text-muted"
                     }`}
                   >
                     {tramoPesoActual
@@ -911,7 +977,7 @@ function BookingBuilder({
                     className={`font-label text-end font-bold ${
                       textoJornadaCompleta
                         ? "text-brand-primary"
-                        : "text-text-muted/70"
+                        : "text-text-muted"
                     }`}
                   >
                     {textoJornadaCompleta || "Sin seleccionar"}

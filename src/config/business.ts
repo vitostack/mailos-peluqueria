@@ -49,8 +49,8 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   /* ============== 2. CONTACTO WHATSAPP ============== */
   /* Formato internacional sin signo "+" ni espacios (código de Chile 569 + 8 dígitos). */
   contacto: {
-    telefonoWhatsApp: "56998409174",
-    telefonoVisible: "+56 9 9840 9174",
+    telefonoWhatsApp: "56967891667",
+    telefonoVisible: "+56 9 6789 1667",
   },
 
   /* ============== 3. UBICACIÓN REAL (HUALPÉN) ============== */
@@ -296,15 +296,15 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     {
       id: "red-wa",
       nombre: "WhatsApp Directo",
-      usuario: "+56 9 9840 9174",
-      url: "https://wa.me/56998409174",
+      usuario: "+56 9 6789 1667",
+      url: "https://wa.me/56967891667",
       tipo: "whatsapp",
     },
   ],
 
   footer: {
     fraseCierre: "¡Es importante que nos cuidemos entre todos!",
-    anio: 2026,
+    anio: new Date().getFullYear(),
     derechosTexto: "Mailo's Peluquería y Estética Canina · Hualpén, Biobío.",
   },
 };

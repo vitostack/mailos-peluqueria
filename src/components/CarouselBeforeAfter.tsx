@@ -222,7 +222,7 @@ function CarouselBeforeAfter({ titulo, subtitulo, casos }: Props) {
                       height={caso.antes.height}
                       loading={indice === 0 ? undefined : "lazy"}
                       fetchPriority={indice === 0 ? "high" : "low"}
-                      decoding={indice === 0 ? "sync" : "async"}
+                      decoding="async"
                       className="h-full w-full object-cover object-right select-none"
                     />
                   </picture>
@@ -246,7 +246,7 @@ function CarouselBeforeAfter({ titulo, subtitulo, casos }: Props) {
                       height={caso.despues.height}
                       loading={indice === 0 ? undefined : "lazy"}
                       fetchPriority={indice === 0 ? "high" : "low"}
-                      decoding={indice === 0 ? "sync" : "async"}
+                      decoding="async"
                       className="h-full w-full object-cover object-left select-none"
                     />
                   </picture>
